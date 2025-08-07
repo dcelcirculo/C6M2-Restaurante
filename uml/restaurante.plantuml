@@ -47,14 +47,14 @@ class Employee {
 ' Agregación: o-- Es opcional que exista una o la otra
 Restaurant "1" o-- "1..*" Table
 Restaurant "1" o-- "2..50" Employee
-Restaurant "1" o-- "1..*" Menu
 
 ' Asociación: -- conoce o utiliza otra clase
 Table "1" -- "0..*" Order
 MenuItem "1" -- "0..*" OrderItem
+Restaurant "1" -- "1" Menu
 
 ' Composición: *-- Si no existe una, no existe la otra
-Menu "1" *-- "1..*" MenuItem : menuItem
+Menu "1" *-- "1" MenuItem : menuItem
 Order *-- OrderItem
 
 ' Dependencia: --> Una necesidad obligatroria de tener un elemento de este tipo
